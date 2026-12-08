@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPX Nav</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:360px;margin:40px auto;padding:0 16px}</style>
+</head>
+<body>
+<h1>GPX Nav</h1>
+<p id="msg">Opening GPX Nav...</p>
+<script>
+  // This address never changes (the QR points here). Where it leads is set in config.json.
+  const msg = document.getElementById('msg');
+  fetch('config.json', { cache: 'no-store' })
+    .then(r => r.json())
+    .then(c => {
+      const url = new URL(c.web);
+      if (url.protocol !== 'https:') throw new Error('not https');
+      msg.innerHTML = '';
+      const a = document.createElement('a');
+      a.href = url.href;
+      a.textContent = 'Continue to ' + url.host;
+      msg.appendChild(a);
+      location.replace(url.href);
+    })
+    .catch(() => { msg.textContent = 'GPX Nav is not available right now. Try again later.'; });
+</script>
+<noscript>Please enable JavaScript.</noscript>
+</body>
+</html>
